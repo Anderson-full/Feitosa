@@ -1,0 +1,326 @@
+/* ==========================================================================
+   TEMA EXECUTIVO DARK PREMIUM: ROCA (UI/UX APRIMORADO E CORRIGIDO)
+   ========================================================================== */
+:root {
+    /* Cores de Fundo (Dark Profundo) */
+    --bg-base: #020617; /* Fundo principal (Slate 950 - super escuro) */
+    --bg-glass: rgba(15, 23, 42, 0.7); /* Fundo vidro translúcido */
+    
+    /* Cores dos Cards (VISÍVEIS PARA DAR ESTRUTURA) */
+    --bg-card: #0f172a; /* Slate 900 - Fundo sólido e elegante */
+    --bg-card-hover: #1e293b; /* Slate 800 */
+    
+    /* Cores de Marca (Roca) */
+    --brand-accent: #facc15; /* Amarelo Segurança (Mais vibrante e moderno) */
+    --brand-accent-glow: rgba(250, 204, 21, 0.2);
+    --brand-primary: #1e3a8a; /* Azul Vibrante Roca */
+    
+    /* Tipografia */
+    --text-title: #f8fafc; /* Branco gelo para títulos */
+    --text-body: #94a3b8; /* Cinza médio/claro para leitura (Slate 400) */
+    --text-muted: #64748b; /* Cinza escuro para apoio */
+    
+    /* Bordas e Sombras (Depth) */
+    --border-glass: rgba(255, 255, 255, 0.1);
+    --border-card: #334155; /* Borda visível para delimitar os blocos */
+    --shadow-soft: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+    --shadow-floating: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
+    
+    /* Medidas UI */
+    --radius-sm: 12px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 100px;
+    
+    /* Curvas de Animação Fluidas */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-body);
+    overflow: hidden;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-space {
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--text-title);
+    letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   BACKGROUND & AMBIÊNCIA
+   ========================================================================== */
+.bg-mesh { position: fixed; inset: 0; z-index: -2; overflow: hidden; }
+.blob { position: absolute; filter: blur(120px); opacity: 0.4; border-radius: 50%; }
+.blob-1 { top: -20%; left: -10%; width: 50vw; height: 50vw; background: radial-gradient(circle, var(--brand-primary) 0%, transparent 60%); }
+.blob-2 { bottom: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(15, 23, 42, 0.8) 0%, transparent 60%); }
+.pattern-dots { position: fixed; inset: 0; z-index: -1; background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px); background-size: 30px 30px; }
+
+/* ==========================================================================
+   TELA INICIAL (SPLASH SCREEN)
+   ========================================================================== */
+#start-screen {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    z-index: 9999; background: rgba(2, 6, 23, 0.95); backdrop-filter: blur(20px);
+    transition: opacity 0.8s var(--ease-out-expo), visibility 0.8s;
+}
+
+.icon-ring { 
+    width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 2.5rem;
+    background: linear-gradient(135deg, rgba(250, 204, 21, 0.1), transparent);
+    border: 1px solid rgba(250, 204, 21, 0.3);
+    display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+    color: var(--brand-accent); box-shadow: 0 0 40px var(--brand-accent-glow);
+    animation: float 6s ease-in-out infinite;
+}
+
+.start-title { font-size: clamp(3rem, 5vw, 4.5rem); font-weight: 800; margin-bottom: 0.5rem; line-height: 1.1; }
+.text-gradient { background: linear-gradient(135deg, #fff, #94a3b8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.start-subtitle { font-size: 1.25rem; color: var(--text-muted); margin-bottom: 3.5rem; font-weight: 500;}
+
+.btn-primary {
+    background: var(--brand-accent); color: #020617; border: none;
+    padding: 1.2rem 3rem; font-size: 1.1rem; font-weight: 800; font-family: 'Space Grotesk', sans-serif;
+    border-radius: var(--radius-pill); cursor: pointer; display: inline-flex; align-items: center; gap: 12px;
+    box-shadow: 0 10px 20px var(--brand-accent-glow); transition: all 0.3s var(--ease-out-expo);
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(250, 204, 21, 0.4); background: #fde047; }
+
+/* ==========================================================================
+   NAVEGAÇÃO FLUTUANTE
+   ========================================================================== */
+.progress-track { position: fixed; top: 0; left: 0; width: 100%; height: 3px; background: rgba(255,255,255,0.05); z-index: 1000; }
+.progress-fill { height: 100%; width: 0%; background: var(--brand-accent); transition: width 0.6s var(--ease-out-expo); box-shadow: 0 0 10px var(--brand-accent); }
+
+.top-nav { position: fixed; top: 2rem; left: 0; width: 100%; padding: 0 4%; display: flex; justify-content: space-between; align-items: center; z-index: 100; pointer-events: none; }
+.logo { 
+    background: var(--bg-glass); border: 1px solid var(--border-glass); backdrop-filter: blur(16px);
+    padding: 8px 24px 8px 8px; border-radius: var(--radius-pill);
+    display: flex; align-items: center; gap: 12px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--text-title);
+    box-shadow: var(--shadow-soft);
+}
+.logo-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--brand-accent); color: #020617; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+
+.controls { 
+    position: fixed; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; align-items: center; gap: 1rem; z-index: 100;
+    background: var(--bg-glass); border: 1px solid var(--border-glass); backdrop-filter: blur(20px);
+    padding: 8px 12px; border-radius: var(--radius-pill); box-shadow: var(--shadow-floating);
+}
+.slide-indicator { font-weight: 700; color: var(--text-title); padding: 0 15px; font-variant-numeric: tabular-nums; font-family: 'Space Grotesk', sans-serif; }
+.slide-indicator .text-muted { font-weight: 400; }
+
+.nav-btn {
+    width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,0.05); border: 1px solid transparent;
+    color: var(--text-title); font-size: 1.1rem; cursor: pointer; transition: all 0.3s var(--ease-out-expo);
+    display: flex; align-items: center; justify-content: center;
+}
+.nav-btn:hover { background: var(--brand-accent); color: #020617; border-color: var(--brand-accent); transform: scale(1.1); box-shadow: 0 0 15px var(--brand-accent-glow); }
+
+/* ==========================================================================
+   ESTRUTURA DOS SLIDES
+   ========================================================================== */
+.presentation-container { width: 100vw; height: 100vh; position: relative; perspective: 1000px; }
+.slide {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    padding: 100px 5% 120px; opacity: 0; visibility: hidden; pointer-events: none;
+    transform: scale(0.96) translateY(20px); 
+    transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo), visibility 0.8s;
+}
+.slide.active { opacity: 1; visibility: visible; pointer-events: auto; transform: scale(1) translateY(0); }
+.slide-wrapper { width: 100%; max-width: 1100px; margin: 0 auto; }
+.align-center { text-align: center; display: flex; flex-direction: column; align-items: center; }
+
+/* Tipografia Interna */
+.title-mega { font-size: clamp(2.5rem, 4vw, 4rem); font-weight: 800; line-height: 1.1; margin-bottom: 0.5rem; color: #fff;}
+.section-title { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1.5rem; color: #fff;}
+.subtitle { font-size: 1.1rem; color: var(--text-body); line-height: 1.6; margin-bottom: 2rem; font-weight: 400; max-width: 800px;}
+
+.section-pill {
+    display: inline-flex; align-items: center; background: rgba(250, 204, 21, 0.1); border: 1px solid rgba(250, 204, 21, 0.2);
+    padding: 8px 20px; border-radius: var(--radius-pill); font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700; font-size: 0.85rem; color: var(--brand-accent); margin-bottom: 2rem; letter-spacing: 1px; text-transform: uppercase;
+}
+
+/* ==========================================================================
+   CARDS & GRIDS (BEM DEFINIDOS)
+   ========================================================================== */
+.glass-card, .feature-card, .action-card { 
+    background: var(--bg-card); /* Fundo agora é sólido e visível */
+    border: 1px solid var(--border-card); 
+    border-radius: var(--radius-lg); 
+    padding: 2.5rem; 
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.3s var(--ease-out-expo), border-color 0.3s, background 0.3s;
+}
+.glass-card:hover, .feature-card:hover, .action-card:hover { 
+    transform: translateY(-5px); 
+    border-color: rgba(255,255,255,0.2); 
+    background: var(--bg-card-hover);
+    box-shadow: var(--shadow-floating);
+}
+
+.grid-layout { display: grid; gap: 2rem; width: 100%;}
+.grid-layout.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-layout.cols-3 { grid-template-columns: repeat(3, 1fr); }
+
+/* Ícones nos cards */
+.card-icon-wrapper {
+    width: 50px; height: 50px; border-radius: 14px; background: rgba(250, 204, 21, 0.1);
+    color: var(--brand-accent); display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem; border: 1px solid rgba(250, 204, 21, 0.2);
+}
+
+.feature-card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: #fff;}
+.feature-card p { font-size: 1rem; line-height: 1.6; color: var(--text-body);}
+.text-left { text-align: left; }
+
+/* ==========================================================================
+   FOTO DE PERFIL (SLIDE 1)
+   ========================================================================== */
+.profile-header {
+    display: flex; align-items: center; justify-content: center; gap: 3rem;
+    margin-bottom: 3rem; width: 100%;
+}
+.profile-photo-container {
+    flex-shrink: 0; width: 200px; height: 200px; border-radius: 50%; padding: 5px;
+    background: linear-gradient(135deg, var(--brand-accent), var(--brand-primary));
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 25px var(--brand-accent-glow);
+}
+.profile-photo {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+    border: 6px solid var(--bg-base); 
+}
+.profile-title.text-left { text-align: left; }
+
+/* ==========================================================================
+   COMPONENTES ESPECÍFICOS POR SLIDE
+   ========================================================================== */
+
+/* Timeline Modernizada (Slide 2) */
+.timeline-modern { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; position: relative; }
+.timeline-modern::before {
+    content: ''; position: absolute; top: 28px; left: 0; right: 0; height: 2px;
+    background: var(--border-card); z-index: 0;
+}
+.timeline-node { position: relative; z-index: 1; padding-top: 4rem; text-align: left;}
+.node-dot {
+    position: absolute; top: 20px; left: 50%; transform: translateX(-50%); width: 18px; height: 18px;
+    border-radius: 50%; background: var(--bg-base); border: 3px solid var(--border-glass);
+    box-shadow: 0 0 0 6px var(--bg-base); transition: all 0.3s;
+}
+.timeline-node:hover .node-dot { background: var(--brand-accent); border-color: var(--brand-accent); box-shadow: 0 0 0 6px var(--bg-base), 0 0 15px var(--brand-accent-glow); }
+.timeline-node .feature-card { padding: 1.5rem; height: 100%; }
+.date-tag { display: inline-block; font-size: 0.8rem; font-weight: 700; color: var(--brand-accent); margin-bottom: 0.8rem; font-family: 'Space Grotesk', sans-serif; background: rgba(250,204,21,0.1); padding: 4px 10px; border-radius: 6px;}
+.role-title { color: #fff; font-size: 1.1rem; margin-top: 0.3rem; font-weight: 500;}
+
+/* Case Split Inteligente (Slide 3) */
+.case-split { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; width: 100%; text-align: left;}
+.case-panel { 
+    border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column; 
+    background: var(--bg-card); border: 1px solid var(--border-card); position: relative;
+}
+.panel-danger::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: #ef4444; }
+.panel-success::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: #10b981; }
+
+.panel-header { padding: 2rem; display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border-glass); }
+.panel-header h3 { font-size: 1.3rem; }
+.icon-box { width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+.icon-box.danger { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+.icon-box.success { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+.panel-body { padding: 2rem; flex: 1; }
+
+.highlight-text { font-size: 1.1rem; line-height: 1.6; color: #fff; }
+.text-success-light { color: #34d399; font-weight: 700; font-family: 'Space Grotesk', sans-serif;}
+.alert-box { background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid #ef4444; color: #fca5a5; margin-top: 1.5rem; font-size: 0.95rem;}
+
+.checklist { list-style: none; margin-top: 1.5rem;}
+.checklist li { display: flex; align-items: flex-start; margin-bottom: 1rem; line-height: 1.5; font-size: 1rem;}
+.checklist li::before { content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900; color: #10b981; margin-right: 12px; margin-top: 2px; }
+
+/* Action Cards (Slide 4) */
+.action-card { padding: 3rem 2rem 2rem; position: relative; text-align: left;}
+.card-number {
+    position: absolute; top: -20px; left: 2rem; background: var(--brand-accent); color: #000;
+    width: 45px; height: 45px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 800; box-shadow: 0 10px 20px var(--brand-accent-glow);
+}
+.action-card h3 { font-size: 1.2rem; color: #fff; margin-bottom: 1.5rem;}
+.action-list { list-style: none;}
+.action-list li { margin-bottom: 1rem; padding-left: 20px; position: relative; font-size: 0.95rem; line-height: 1.5;}
+.action-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); }
+
+/* Skills & Quote (Slide 5) */
+.skills-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 3rem;}
+.skill-pill {
+    background: var(--bg-card); border: 1px solid var(--border-card); padding: 12px 24px;
+    border-radius: var(--radius-pill); font-family: 'Space Grotesk', sans-serif; font-weight: 500; color: #fff;
+    display: flex; align-items: center; gap: 10px; transition: all 0.3s;
+}
+.skill-pill i { color: var(--brand-accent); }
+.skill-pill:hover { border-color: var(--brand-accent); transform: translateY(-3px); }
+
+.quote-card {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.2) 0%, var(--bg-card) 100%);
+    border: 1px solid var(--border-card); border-radius: var(--radius-lg); padding: 3.5rem;
+    position: relative; max-width: 900px; margin: 0 auto; box-shadow: var(--shadow-soft);
+}
+.quote-icon { position: absolute; top: 1.5rem; left: 1.5rem; font-size: 2.5rem; color: rgba(255,255,255,0.05); }
+.quote-card p { font-size: 1.4rem; line-height: 1.7; font-family: 'Space Grotesk', sans-serif; font-weight: 400; text-align: left; position: relative; z-index: 1;}
+
+/* ==========================================================================
+   ANIMAÇÕES
+   ========================================================================== */
+.animate-up { opacity: 0; transform: translateY(30px); }
+.slide.active .animate-up { animation: slideUp 0.8s var(--ease-out-expo) forwards; }
+.slide.active .delay-1 { animation-delay: 0.1s; }
+.slide.active .delay-2 { animation-delay: 0.2s; }
+.slide.active .delay-3 { animation-delay: 0.3s; }
+.fade-in-up { animation: slideUp 1s var(--ease-out-expo) forwards; }
+
+@keyframes slideUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0px); } }
+
+/* ==========================================================================
+   RESPONSIVO
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .timeline-modern { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; }
+    .timeline-modern::before { display: none; }
+    .timeline-node { padding-top: 0; padding-left: 2.5rem; }
+    .node-dot { left: 0; top: 20px; transform: none; }
+}
+
+@media (max-width: 992px) {
+    .grid-layout.cols-3 { grid-template-columns: 1fr; }
+    .case-split { grid-template-columns: 1fr; }
+    .quote-card { padding: 3rem 2rem; }
+    .quote-card p { font-size: 1.2rem; }
+    .slide { padding: 120px 5% 100px; }
+}
+
+@media (max-width: 768px) {
+    .top-nav { padding: 1.5rem; justify-content: center;}
+    .logo span { display: none; } 
+    .controls { width: 90%; justify-content: space-between; padding: 10px 15px;}
+    .nav-btn { width: 44px; height: 44px; font-size: 1rem; }
+    
+    .grid-layout.cols-2 { grid-template-columns: 1fr; }
+    .timeline-modern { grid-template-columns: 1fr; gap: 2rem; }
+    .slide { overflow-y: auto; align-items: flex-start; padding-top: 100px; padding-bottom: 120px; }
+    .slide.active { transform: none; }
+    .align-center { align-items: flex-start; text-align: left; }
+    .section-title { font-size: 2rem; }
+    
+    .profile-header { flex-direction: column; text-align: center; gap: 1.5rem; }
+    .profile-title.text-left { text-align: center; }
+    .profile-photo-container { width: 150px; height: 150px; }
+}

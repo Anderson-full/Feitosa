@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apresentação Executiva - Francisco Feitosa (Roca)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    <div class="pattern-dots"></div>
+
+    <div id="start-screen" class="glass-hero">
+        <div class="content-center fade-in-up">
+            <div class="icon-ring">
+                <i class="fa-solid fa-shield-halved accent-color main-icon"></i>
+            </div>
+            <div class="badge-roca">2ª Etapa do Processo Seletivo Roca</div>
+            <h1 class="start-title">Apresentação Executiva<br><span class="text-gradient">Segurança do Trabalho</span></h1>
+            <p class="start-subtitle">Francisco Feitosa Veras Junior</p>
+            <button class="btn-primary pulse-hover" id="btn-start">
+                <span>Iniciar Apresentação</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="progress-track">
+        <div class="progress-fill" id="progress-bar"></div>
+    </div>
+
+    <header class="top-nav" style="display: none;" id="top-nav">
+        <div class="logo">
+            <div class="logo-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+            <span>Francisco Feitosa <span class="logo-divider">|</span> <span class="roca-brand">Roca</span></span>
+        </div>
+        <div class="slide-indicator glass-pill">
+            <span id="current-slide-num">1</span> <span class="text-muted">/ 5</span>
+        </div>
+    </header>
+
+    <div class="controls" style="display: none;" id="controls">
+        <button class="nav-btn group" id="btn-prev" aria-label="Anterior">
+            <i class="fa-solid fa-chevron-left group-hover:-translate-x-1 transition-transform"></i>
+        </button>
+        <button class="nav-btn group" id="btn-next" aria-label="Próximo">
+            <i class="fa-solid fa-chevron-right group-hover:translate-x-1 transition-transform"></i>
+        </button>
+    </div>
+
+    <main class="presentation-container">
+
+        <section class="slide active" id="slide-1">
+            <div class="slide-wrapper align-center">
+                <div class="section-pill animate-up">01. Apresentação Pessoal</div>
+                
+                <div class="profile-header animate-up delay-1" style="justify-content: center; text-align: center;">
+                    <div class="profile-title">
+                        <h1 class="title-mega" style="margin-bottom: 1rem;">Francisco Feitosa<br><span class="text-gradient">Veras Junior</span></h1>
+                        <h2 class="subtitle" style="margin-bottom: 0; max-width: 1000px; margin: 0 auto;">
+                            Tecnólogo em Segurança do Trabalho | Graduando em Engenharia de Produção<br>
+                            Bombeiro Civil | Especialista em Cultura de Segurança
+                        </h2>
+                    </div>
+                </div>
+                
+                <div class="grid-layout cols-2 animate-up delay-3 mt-lg text-left">
+                    <div class="feature-card">
+                        <div class="card-icon-wrapper"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Resumo Profissional</h3>
+                        <p class="text-muted mt-sm">Técnico e Tecnólogo em Segurança do Trabalho com mais de 4 anos de experiência consolidada em Segurança e Saúde no Trabalho (SST) nos segmentos de energia renovável, saúde, logística, construção civil e educação profissional.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="card-icon-wrapper"><i class="fa-solid fa-bullseye"></i></div>
+                        <h3>Foco Estratégico</h3>
+                        <p class="text-muted mt-sm">Atuação focada em Gerenciamento de Riscos Ocupacionais (GRO), Programa de Gerenciamento de Riscos (PGR), implantação de programas comportamentais de segurança (PDCS), auditorias de Sistemas de Gestão (ISO 9001, 14001, 45001) e e-Social.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-2">
+            <div class="slide-wrapper">
+                <div class="section-pill animate-up">02. Experiências Profissionais</div>
+                <h2 class="section-title animate-up delay-1">Trajetória Profissional em <span class="text-gradient">SST</span></h2>
+                
+                <div class="timeline-modern animate-up delay-2 mt-lg">
+                    <div class="timeline-node interactive group">
+                        <div class="node-dot"></div>
+                        <div class="node-content feature-card">
+                            <span class="date-tag">2026 - Atual</span>
+                            <h3>Escola Grau Técnico</h3>
+                            <h4 class="role-title">Professor de SST</h4>
+                            <p class="text-muted mt-xs">Docência teórica e prática para futuros Técnicos em Segurança do Trabalho. Desenvolvimento de didática, comunicação facilitadora e liderança. Facilidade para engajar turmas e realizar treinamentos dinâmicos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-node interactive group">
+                        <div class="node-dot"></div>
+                        <div class="node-content feature-card">
+                            <span class="date-tag">05/2026 - 06/2026</span>
+                            <h3>MRO Serviços Logísticos</h3>
+                            <h4 class="role-title">Técnico em SST</h4>
+                            <p class="text-muted mt-xs">Gestão de riscos logísticos: liberação de Permissões de Trabalho (PT) e elaboração de APRs. Fiscalização de EPIs/EPCs. Inspeção de segurança; Investigação de acidentes, plano de ação; Uso do Sistema SOC.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node interactive group">
+                        <div class="node-dot"></div>
+                        <div class="node-content feature-card">
+                            <span class="date-tag">10/2025 - 04/2026</span>
+                            <h3>Rede D'Or - São Carlos</h3>
+                            <h4 class="role-title">Técnico em SST</h4>
+                            <p class="text-muted mt-xs">Foco rigoroso na NR-32: prevenção de acidentes com perfurocortantes e biológicos. Apoio ativo na gestão da CIPA, PGR e lançamentos de relatórios de SST no sistema P12. Simulados mensais e anuais de evacuação de área. Inspeção de segurança. Uso do sistema Protheus Totvs.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-node interactive group">
+                        <div class="node-dot"></div>
+                        <div class="node-content feature-card">
+                            <span class="date-tag">04/2022 - 04/2025</span>
+                            <h3>Aeris Energy</h3>
+                            <h4 class="role-title">Técnico em SST</h4>
+                            <p class="text-muted mt-xs">Programa de Desenvolvimento de Cultura de Segurança (PDCS); Liberação de atividades de alto risco (altura, espaço confinado, trabalho a quente); Formação e coordenação de Multiplicadores de Segurança. Inspeção de segurança, identificando, avaliando e controlando os potenciais de risco; Investigação de acidentes, plano de ação.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-3">
+            <div class="slide-wrapper">
+                <div class="section-pill animate-up">03. Case de Sucesso</div>
+                <h2 class="section-title animate-up delay-1">Prevenção e <span class="text-gradient">Padrão de Corte Seguro</span></h2>
+                
+                <div class="case-split animate-up delay-2 mt-lg">
+                    <div class="case-panel panel-danger">
+                        <div class="panel-header">
+                            <div class="icon-box danger"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <h3>1. O DESAFIO: Acidente & Riscos Crônicos</h3>
+                        </div>
+                        <div class="panel-body">
+                            <p class="highlight-text mb-md">Investigação de acidente em descarga de carga onde o colaborador sofreu um corte profundo na mão esquerda por contato com fita metálica.</p>
+                            <div class="alert-box mt-md">
+                                <strong>Não Conformidades Crônicas:</strong> Fitas metálicas cortadas e abandonadas nos fardos agiam como 'lâminas ocultas' e armadilhas ao manusear materiais em paletes.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-panel panel-success">
+                        <div class="panel-header">
+                            <div class="icon-box success"><i class="fa-solid fa-check-double"></i></div>
+                            <h3>2. A REGRA E O PADRÃO OURO</h3>
+                        </div>
+                        <div class="panel-body">
+                            <p class="highlight-text mb-md text-success-light">"Toda fita metálica cortada DEVE ser imediatamente e inteiramente retirada do fardo/palete e descartada no local adequado. NUNCA deixar pedaços de fita cortada na carga. Eliminação total do risco invisível."</p>
+                            <ul class="checklist mt-md">
+                                <li><strong>Posicionamento Lateral Correto:</strong> Corpo posicionado na lateral do palete, totalmente fora da linha de tensão e da trajetória de chicoteamento da fita.</li>
+                                <li><strong>EPIs Mandatórios:</strong> Uso rigoroso de luva de vaqueta reforçada e óculos de proteção.</li>
+                                <li><strong>Ferramental Correto:</strong> Uso exclusivo de alicate de corte longo disponibilizado pela empresa (sem improvisos).</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-4">
+            <div class="slide-wrapper">
+                <div class="section-pill animate-up">04. Atuação na Roca</div>
+                <h2 class="section-title animate-up delay-1">Como Atuaria na Empresa <span class="text-gradient">Roca</span></h2>
+                
+                <div class="grid-layout cols-3 mt-xl animate-up delay-2 items-stretch">
+                    <div class="action-card">
+                        <div class="card-number">01</div>
+                        <h3>PREVENÇÃO E CONFORMIDADE (GRO/PGR)</h3>
+                        <ul class="action-list mt-md">
+                            <li>Mapeamento detalhado dos riscos específicos do processo fabril da Roca, calor nos fornos, ergonomia e proteção de máquinas NR-12.</li>
+                            <li>Gestão documental do PGR.</li>
+                            <li>Inspeções preventivas constantes de segurança diretamente no chão de fábrica.</li>
+                            <li>Levantamento dos potenciais de risco e tratativas.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="action-card">
+                        <div class="card-number">02</div>
+                        <h3>CULTURA ATIVA DE SEGURANÇA</h3>
+                        <ul class="action-list mt-md">
+                            <li>Aplicação do aprendizado obtido no PDCS para somar junto aos programas existentes na Roca.</li>
+                            <li>Formação de Multiplicadores de Segurança entre os líderes de equipe e os operadores.</li>
+                            <li>Realização de DDS (Diálogo Diário de Segurança) dinâmicos, dialogados e focados em soluções operacionais reais.</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="action-card">
+                        <div class="card-number">03</div>
+                        <h3>ENGAJAMENTO DA CIPA E BRIGADA</h3>
+                        <ul class="action-list mt-md">
+                            <li>Apoio técnico à CIPA para torná-la participativa, atuando como um canal ativo entre gestão e colaboradores.</li>
+                            <li>Desenvolvimento de campanhas de conscientização focadas em riscos chaves da produção.</li>
+                            <li>Simulados práticos de evacuação de área e treinamento dinâmico da brigada de emergência.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide" id="slide-5">
+            <div class="slide-wrapper align-center">
+                <div class="section-pill animate-up">05. O Candidato Ideal</div>
+                <h2 class="section-title text-center animate-up delay-1" style="font-size: 3.5rem;">Por Que Francisco Feitosa é o <span class="text-gradient">Candidato Ideal?</span></h2>
+                
+                <div class="quote-card animate-up delay-2 mt-lg">
+                    <i class="fa-solid fa-quote-left quote-icon"></i>
+                    <p>
+                        "Posso contribuir com a Roca, não apenas fiscalizando o cumprimento das normas, uso correto dos EPI's e liberação dos mesmos, mas, atuando de forma preventiva, próximo das equipes e da operação, identificando riscos, propondo soluções e ajudando a fortalecer a cultura de segurança.<br><br>
+                        Tenho facilidade de comunicação e valorizo o trabalho em equipe e parceria com liderança e colaboradores. Acredito que, por meio do diálogo e da orientação, é possível promover o comportamento seguro visando a importância da cultura de segurança do trabalho."
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
